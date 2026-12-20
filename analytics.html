@@ -4440,26 +4440,6 @@ _loadAusCfg();
     var sync=document.getElementById('aus-sync-status');
     if(sync) sync.textContent='Conectando…';
     try{
-      if(_config.erpSyncKey){
-        var ERP_AUS='https://erp.grupoimpettus.com.br/api/portal-colaborador/ausencias';
-        var loadErp=function(){
-          fetch(ERP_AUS,{headers:{'X-GGC-SYNC-Key':_config.erpSyncKey}}).then(function(r){
-            if(!r.ok) throw new Error('HTTP '+r.status);
-            return r.json();
-          }).then(function(arr){
-            _allAbs=(Array.isArray(arr)?arr:(arr.ausencias||[])).map(function(d){return norm(d);});
-            _allAbs.sort(function(a,b){return (b.enviado||'').localeCompare(a.enviado||'');});
-            if(sync) sync.textContent=_allAbs.length+' registro'+((_allAbs.length!==1)?'s':'')+' • ERP';
-            filterAusencias();
-          }).catch(function(err){
-            console.error('Ausências (ERP):',err);
-            if(sync) sync.textContent='Erro ao carregar do ERP';
-            document.getElementById('aus-content').innerHTML='<div class="aus-empty">Erro ao carregar ausências do ERP.<\/div>';
-          });
-        };
-        loadErp();setInterval(loadErp,60000);
-        return;
-      }
       var FB_CFG={apiKey:"AIzaSyDgEivknO4yo9NTPQ0dP5WAX7t2J2V02J4",authDomain:"portal-ggc.firebaseapp.com",projectId:"portal-ggc",storageBucket:"portal-ggc.firebasestorage.app",messagingSenderId:"1096946131047",appId:"1:1096946131047:web:e652de469160835f9274c2"};
       if(!firebase.apps.length) firebase.initializeApp(FB_CFG);
       var db=firebase.firestore();
