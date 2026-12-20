@@ -1401,6 +1401,13 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
           <input class="cfg-inp" id="cfg_relayToken" type="password" placeholder="Token gerado pelo Replit">
           <p class="cfg-note">Token criado pelo Replit Agent para proteger a API. Cole o valor do secret RELAY_API_TOKEN.</p>
         </div>
+        <h3>Integração com o ERP</h3>
+        <div class="cfg-row">
+          <label class="cfg-lbl">Chave de sincronização (X-GGC-SYNC-Key)</label>
+          <input class="cfg-inp" id="cfg_erpSyncKey" type="password" placeholder="Cole a chave do ERP">
+          <p class="cfg-note">Fica salva só neste navegador. Com a chave, cada alteração de nome, cargo, gestor, departamento, aniversário, foto, inclusão ou remoção de funcionário é enviada ao Portal do Colaborador do ERP.</p>
+          <button class="cfg-btn" onclick="saveConfig();erpSyncNow(true)">Sincronizar tudo agora</button>
+        </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px">
           <button class="cfg-btn" id="cfgTestBtn" onclick="testarSmtp()">Testar conexão</button>
           <span id="cfgTestMsg" style="font-size:12px;display:none"></span>
@@ -1718,7 +1725,7 @@ function persistFolhaPrRata(){try{localStorage.setItem('folha_prrata_v1',JSON.st
 const _empDB_seed={"1":{dataNasc:"07/02/1989",cpf:"384.965.968-26",rg:"35106839",cnpj:"66.895.870/0001-84",cep:"05424-150",endereco:"Rua Pais Leme nº215, conjunto 1713, Pinheiros",cidade:"São Paulo – SP",email:"",emailCorp:"caroline.machado@cariocafoods.com.br",telefone:"1195694-3000",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"2":{dataNasc:"27/01/1991",cpf:"059.857.517-08",rg:"22.212.061-0",cnpj:"54.297.267/0001-11",cep:"22723-006",endereco:"Estrada do Rio Grande, 4001 bloco 08 apt 201 – Taquara",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"aline.ferreira@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"3":{dataNasc:"25/09/1992",cpf:"061.436.147-84",rg:"",cnpj:"48.490.358/0001-76",cep:"22790-671",endereco:"Rua Silvia Pozzano nº240, Apt 312 bloco 01, Recreio dos Bandeirantes",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"benedicte@grupoimpettus.com.br",telefone:"(21)979717421",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"4":{dataNasc:"30/01/1993",cpf:"134.987.987-82",rg:"25.639.055-0",cnpj:"48.878.374/0001-30",cep:"23520-248",endereco:"Estrada da Pedra nº2243, Bloco 06 apt 403 – Santa Cruz",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"bianca.castro@grupoimpettus.com.br",telefone:"(21)967302217",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"5":{dataNasc:"13/05/1983",cpf:"104.240.017-21",rg:"205120538",cnpj:"47.858.490/0001-25",cep:"21012-190",endereco:"Rua Joaquim Monteiro nº177 casa 01 – Cordovil",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"david.silva@grupoimpettus.com.br",telefone:"(21)988152759",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"6":{dataNasc:"10/10/1975",cpf:"035.414.067-12",rg:"099839896",cnpj:"26.253.089/0001-91",cep:"22.631-455",endereco:"Av. Afonso Arinos de Melo Franco – Barra da Tijuca",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"fabiana.alcantara@grupoimpettus.com.br",telefone:"(21)995718845",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"7":{dataNasc:"21/01/1989",cpf:"141.246.197-90",rg:"22473254-5",cnpj:"45.882.013/0001-70",cep:"21.735-360",endereco:"Rua Marechal Antonio Faustino 229 – Realengo",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"gabriel.schmidt@grupoimpettus.com.br",telefone:"(21)933001186",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"8":{dataNasc:"02/01/1996",cpf:"458.776.098-66",rg:"38253014",cnpj:"68.123.808/0001-08",cep:"03.315-000",endereco:"Rua Padre Estevão Pernet nº112 apt 1402, Vila Gomes Cardim",cidade:"São Paulo – SP",email:"",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"9":{dataNasc:"04/12/1998",cpf:"182.493.867-52",rg:"",cnpj:"69.619.524/0001-61",cep:"20765-171",endereco:"Estrada Adhemar Bebiano nº4441 – Engenho da Rainha",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"maithe.soares@grupoimpettus.com.br",telefone:"2196538-5833",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"10":{dataNasc:"30/04/1965",cpf:"",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"marcia.reis@grupoimpettus.com.br",telefone:"21998903987",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"11":{dataNasc:"14/02/1976",cpf:"070.467.557-95",rg:"106276181",cnpj:"50.798.912/0001-29",cep:"21.921-100",endereco:"Rua Almirante Pestana nº701 – Cacuia",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"renata.garritano@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"13":{dataNasc:"07/10/1999",cpf:"169.098.537-25",rg:"",cnpj:"62.860.541/0001-47",cep:"22.773-513",endereco:"Rua Jeremias nº35 – Cidade de Deus",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"yhuri.santos@grupoimpettus.com.br",telefone:"2199733-5372",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"15":{dataNasc:"15/04/1978",cpf:"689.196.381-87",rg:"1546742",cnpj:"55.256.464/0001-55",cep:"22783-115",endereco:"Estrada dos Bandeirantes nº8181 – Jacarepaguá",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"flavio.costa@grupoimpettus.com.br",telefone:"21994195835",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"16":{dataNasc:"31/08/1999",cpf:"074.354.495-12",rg:"33.630.849-9",cnpj:"62.567.583/0001-94",cep:"22.765-431",endereco:"Av Canal do Anil nº54 – Gardênia Azul",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"gustavo.passos@grupoimpettus.com.br",telefone:"2198930-9339",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"17":{dataNasc:"05/06/1998",cpf:"134.598.977-67",rg:"24.566.476-8",cnpj:"63.493.651/0001-80",cep:"20250-001",endereco:"Rua Maia Lacerda nº455, casa 110 – Estácio",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"lizia.souza@grupoimpettus.com.br",telefone:"2199545-6517",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"18":{dataNasc:"23/01/1983",cpf:"056.515.707-80",rg:"129875290",cnpj:"47.753.414/0001-55",cep:"20.740-322",endereco:"Rua Clarimundo de Melo 230, AP 205 BL01 – Encantado",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"adonai.santos@grupoimpettus.com.br",telefone:"(21)972012277",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"19":{dataNasc:"23/10/1989",cpf:"133.154.397-06",rg:"",cnpj:"43.205.908/0001-44",cep:"23056-040",endereco:"Rua Conceição do Castelo – Campo Grande",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"alan.limao@grupoimpettus.com.br",telefone:"2199391-9806",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"20":{dataNasc:"18/11/1993",cpf:"153.627.927-76",rg:"28.362.387-4",cnpj:"47.138.392/0001-13",cep:"23.059-340",endereco:"Rua Icurana nº15 – Cosmos",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"alexandre.silva@grupoimpettus.com.br",telefone:"21982821159",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"22":{dataNasc:"16/01/1998",cpf:"173.334.767-40",rg:"",cnpj:"66.516.395/0001-98",cep:"20550-050",endereco:"Rua Visconde de Figueiredo nº63 apt 203 – Tijuca",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"caio.benites@grupoimpettus.com.br",telefone:"2199347-0227",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"23":{dataNasc:"10/05/1995",cpf:"166.373.897-14",rg:"27.003.435-8",cnpj:"67.197.233/0001-05",cep:"22.710-255",endereco:"Rua Mapendi nº935, apt 106 – Taquara",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"carolina.raposo@grupoimpettus.com.br",telefone:"2198278-7474",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"24":{dataNasc:"13/03/1987",cpf:"123.862.247-08",rg:"",cnpj:"68.421.563/0001-97",cep:"22030-030",endereco:"Rua Otaviano Hudson nº16 – Copacabana",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"daniel.falbo@grupoimpettus.com.br",telefone:"(21)969897389",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"25":{dataNasc:"17/11/1971",cpf:"133.964.378-29",rg:"",cnpj:"43.500.030/0001-70",cep:"20220-060",endereco:"Rua João Cardoso nº38 – Santo Cristo",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"eliane.santos@grupoimpettus.com.br",telefone:"2197080-1999",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"26":{dataNasc:"07/01/2002",cpf:"142.539.207-56",rg:"",cnpj:"51.186.659/0001-15",cep:"21.910-080",endereco:"Rua Manuel Marreiros nº1574 – Bancários",cidade:"Rio de Janeiro – RJ",email:"",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"27":{dataNasc:"14/06/2002",cpf:"109.968.297-50",rg:"",cnpj:"68.263.779/0001-82",cep:"22.790-045",endereco:"PC Augusto Ruschi nº26 apt 103 – Recreio dos Bandeirantes",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"giuliana.montellano@grupoimpettus.com.br",telefone:"(21)988682002",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"28":{dataNasc:"23/12/1981",cpf:"095.187.967-77",rg:"",cnpj:"26.075.642/0001-43",cep:"20785-300",endereco:"Rua Oliveira Serpa nº19 apt 101 – Maria das Graças",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"leonardo.lino@grupoimpettus.com.br",telefone:"21976611105",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"29":{dataNasc:"28/01/1994",cpf:"142.865.627-86",rg:"",cnpj:"40.131.448/0001-69",cep:"20720-350",endereco:"Rua Fabio Luiz nº427, casa 01 – Meier",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"lucas.silva@grupoimpettus.com.br",telefone:"21983909236",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"30":{dataNasc:"11/08/1988",cpf:"230.850.078-65",rg:"41.375.724-9",cnpj:"29.603.874/0001-15",cep:"23.095-410",endereco:"Rua Maniacu nº60 – Campo Grande",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"willian@grupoimpettus.com.br",telefone:"(21)991514224",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"31":{dataNasc:"14/03/1990",cpf:"122.886.857-35",rg:"",cnpj:"62.996.786/0001-04",cep:"20550-020",endereco:"Rua Pereira de Siqueira nº23 apt 101 – Tijuca",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"adolfo.abrantes@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"32":{dataNasc:"12/07/1981",cpf:"092.512.417-67",rg:"200168680",cnpj:"",cep:"22.783-115",endereco:"Estrada dos Bandeirantes nº8181 – Jacarepaguá",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"aline.tinoco@grupoimpettus.com.br",telefone:"2198221-1835",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"33":{dataNasc:"04/08/1994",cpf:"174.595.947-50",rg:"",cnpj:"64.330.282/0001-78",cep:"22451-262",endereco:"Estrada da Gavea nº407 – Gavea",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"ana.rodrigues@grupoimpettus.com.br",telefone:"2197166-1470",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"34":{dataNasc:"29/04/1972",cpf:"024.393.357-62",rg:"",cnpj:"67.998.092/0001-11",cep:"22770-233",endereco:"Rua Professor Henrique Costa nº338 apt 512 – Pechincha",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"andre.joao@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"35":{dataNasc:"07/01/1989",cpf:"143.133.777-35",rg:"",cnpj:"64.650.285/0001-99",cep:"21650-140",endereco:"Rua Engenheiro Roberto Samson nº119 – Pavuna",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"bruno.santos@grupoimpettus.com.br",telefone:"21980651132",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"36":{dataNasc:"05/11/1990",cpf:"142.877.137-96",rg:"25.549.229-0",cnpj:"52.875.927/0001-79",cep:"26296-273",endereco:"Rua Dois nº40 – Lagoinha",cidade:"Nova Iguaçu – RJ",email:"",emailCorp:"carlosalexandre@grupoimpettus.com.br",telefone:"21976531924",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"37":{dataNasc:"28/01/1995",cpf:"161.023.597-55",rg:"28.910.964-1",cnpj:"53.058.542/0001-81",cep:"21380-020",endereco:"Rua Iguape nº4, casa 4, 2º andar – Cascadura",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"douglas.gomes@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"38":{dataNasc:"28/08/2001",cpf:"184.239.287-56",rg:"",cnpj:"65.006.148/0001-89",cep:"21.515-310",endereco:"Rua Mangabeira nº08 – Costa Barros",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"emanuelly.soares@grupoimpettus.com.br",telefone:"2199182-2603",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"39":{dataNasc:"23/09/1987",cpf:"352.734.088-22",rg:"42.499.028-3",cnpj:"58.119.946/0001-51",cep:"09.350-480",endereco:"Rua Vicente F Leporace nº121, Vila Correia, Mauá",cidade:"Mauá – SP",email:"",emailCorp:"flavia.lima@grupoimpettus.com.br",telefone:"11974678439",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"40":{dataNasc:"09/02/1978",cpf:"078.095.037-23",rg:"10545461-5",cnpj:"46.749.004/0001-78",cep:"23.587-410",endereco:"Travessa do Gouveia nº17 – Paciência",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"flavio@grupoimpettus.com.br",telefone:"21997305794",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"41":{dataNasc:"18/04/1996",cpf:"153.924.077-06",rg:"282200781",cnpj:"62.735.728/0001-19",cep:"22725-030",endereco:"Rua Estrada do Cafunda nº3211, casa 14 – Taquara",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"gabriela.moncada@grupoimpettus.com.br",telefone:"2199548-7182",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"42":{dataNasc:"17/04/1998",cpf:"093.629.966-50",rg:"",cnpj:"53.755.589/0001-02",cep:"23030-400",endereco:"Travessa Esperança nº80A – Guaratiba",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"giovanni.silva@grupoimpettus.com.br",telefone:"21999316008",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"43":{dataNasc:"20/03/2001",cpf:"179.289.067-24",rg:"283149995",cnpj:"61.524.266/0001-28",cep:"23030-400",endereco:"Travessa Esperança nº80 – Guaratiba",cidade:"Rio de Janeiro – RJ",email:"",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"44":{dataNasc:"04/03/1982",cpf:"091.967.707-08",rg:"11.390.546-7",cnpj:"58.633.865/0001-75",cep:"24.436-540",endereco:"Rua Primeiro de Outubro nº343 – Porto Novo",cidade:"São Gonçalo – RJ",email:"",emailCorp:"jonathan.alvarenga@grupoimpettus.com.br",telefone:"(21)997347026",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"45":{dataNasc:"25/07/1994",cpf:"153.659.957-32",rg:"28.504.535-7",cnpj:"23.345.286/0001-42",cep:"22.795-025",endereco:"Rua Tres-W nº9, Bloco 02 apt 101 – Recreio dos Bandeirantes",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"alexandre.buso@grupoimpettus.com.br",telefone:"21964815109",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"46":{dataNasc:"27/07/1977",cpf:"073.457.157-79",rg:"107923740",cnpj:"55.193.570/0001-37",cep:"21021-580",endereco:"Rua Guaratingueta nº45, FD8 Apt 08 – Olaria",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"leonardo.lopes@grupoimpettus.com.br",telefone:"21981613074",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"48":{dataNasc:"31/01/1992",cpf:"057.727.479-16",rg:"",cnpj:"",cep:"",endereco:"",cidade:"Curitiba – PR",email:"",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"49":{dataNasc:"27/04/1989",cpf:"129.138.687-46",rg:"25.132.171-7",cnpj:"46.345.474/0001-76",cep:"20510-130",endereco:"Rua Maria Amalia 547, Apt 301 – Tijuca",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"luiz.moreira@grupoimpettus.com.br",telefone:"(21)974569331",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"50":{dataNasc:"04/05/1973",cpf:"052.805.947-50",rg:"",cnpj:"53.633.981/0001-70",cep:"14.783-049",endereco:"Av 3ª Avenida nº141 – Exposição",cidade:"São Paulo – SP",email:"",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"51":{dataNasc:"05/09/1994",cpf:"062.665.557-94",rg:"27.745.040-9",cnpj:"50.428.461/0001-38",cep:"22.641-190",endereco:"Estrada de Itajuru nº755 – Itanhangá",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"rafael.feitosa@grupoimpettus.com.br",telefone:"21969274161",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"52":{dataNasc:"12/11/1990",cpf:"126.190.227-03",rg:"22.536.988-3",cnpj:"35.743.996/0001-37",cep:"22780-760",endereco:"Rua Lins de Vasconcelos 215, AP 102 – Lins de Vasconcelos",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"roberto.luiz@grupoimpettus.com.br",telefone:"(21)964401183",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"53":{dataNasc:"09/12/1982",cpf:"088.361.937-73",rg:"",cnpj:"59.626.133/0001-10",cep:"21350-010",endereco:"Rua Florentina nº151 – Cascadura",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"robertson.romano@grupoimpettus.com.br",telefone:"2198107-0089",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"54":{dataNasc:"16/02/1985",cpf:"123.323.557-58",rg:"131.078.974",cnpj:"63.658.349/0001-35",cep:"",endereco:"",cidade:"",email:"",emailCorp:"ronald.souza@grupoimpettus.com.br",telefone:"2198736-9737",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"56":{dataNasc:"04/09/1982",cpf:"089.437.137-11",rg:"118090638",cnpj:"13.071.336/0001-97",cep:"21321-010",endereco:"Praça Seca nº26, apt 101 – Praça Seca",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"thiago.santiago@grupoimpettus.com.br",telefone:"2198789-1942",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"57":{dataNasc:"29/07/1985",cpf:"107.362.607-57",rg:"20.571.747-3",cnpj:"54.976.657/0001-18",cep:"21.042-070",endereco:"Rua dos Caetes nº83 – Maré",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"walace.santos@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"58":{dataNasc:"07/01/1989",cpf:"131.309.927-90",rg:"21.031.240-1",cnpj:"51.418.511/0001-69",cep:"23560-878",endereco:"Rua Dezesseis nº17 lote 17 casa 01 – Santa Cruz",cidade:"Rio de Janeiro – RJ",email:"",emailCorp:"washington.ribeiro@grupoimpettus.com.br",telefone:"21974424723",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"60":{dataNasc:"27/12/1997",cpf:"170.374.357-16",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"thais.telles@grupoimpettus.com.br",telefone:"21 97688-8822",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"61":{dataNasc:"19/12/2001",cpf:"181.721.287-70",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"eric.araujo@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"62":{dataNasc:"03/03/1997",cpf:"127.779.981",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"luan.sa@grupoimpettus.com.br",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"12":{dataNasc:"01/02/1995",cpf:"131.789.477-44",rg:"",cnpj:"",cep:"22780230",endereco:"Rua Carmo do Cajuru 23 casa - Jacarepagua",cidade:"Rio de Janeiro - RJ",email:"",emailCorp:"thales.brito@grupoimpettus.com.br",telefone:"21968789046",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"14":{dataNasc:"11/03/1982",cpf:"095.112.067-02",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"arianne.bastos@grupoimpettus.com.br",telefone:"21979077010",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"47":{dataNasc:"31/07/2000",cpf:"184.174.027-64",rg:"",cnpj:"",cep:"21921290",endereco:"Rua Minho 150 - Taua - Ilha do Governador",cidade:"Rio de Janeiro - RJ",email:"",emailCorp:"leticia.araujo@grupoimpettus.com.br",telefone:"21967772731",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"55":{dataNasc:"",cpf:"",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"",telefone:"",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},"59":{dataNasc:"26/06/1989",cpf:"023.405.411-58",rg:"",cnpj:"",cep:"",endereco:"",cidade:"",email:"",emailCorp:"gabriela.prado@grupoimpettus.com.br",telefone:"21997194595",banco:"",agencia:"",conta:"",tipoPix:"",obs:""},};
 let _empDB={};try{const _ed=localStorage.getItem('emp_db_v1');if(_ed)_empDB=JSON.parse(_ed);}catch(ex){}
 for(const _sk in _empDB_seed){if(!_empDB[_sk]){_empDB[_sk]=Object.assign({},_empDB_seed[_sk]);}else{const _sv=_empDB_seed[_sk];for(const f in _sv){if(_sv[f]&&!_empDB[_sk][f])_empDB[_sk][f]=_sv[f];}}}
-function persistEmpDB(){try{localStorage.setItem('emp_db_v1',JSON.stringify(_empDB));}catch(ex){}}
+function persistEmpDB(){try{localStorage.setItem('emp_db_v1',JSON.stringify(_empDB));}catch(ex){}erpSyncSoon();}
 function _empEsc(e){if(e.key==='Escape')closeEmpModal();}
 function closeEmpModal(){const ov=document.getElementById('emp-ov');if(ov)ov.remove();document.removeEventListener('keydown',_empEsc);}
 function empAskRemove(id){
@@ -1846,6 +1853,7 @@ async function importEmpPhoto(id){
     const res=await assets.upload(file);
     _empPhotoOv[id]=res.url;
     try{localStorage.setItem('emp_photo_ov',JSON.stringify(_empPhotoOv));}catch(e){}
+    erpSyncSoon();
     const phEl=document.getElementById('empMAvPh_'+id);
     const imgEl=document.getElementById('empMAvImg_'+id);
     if(phEl){const ni=document.createElement('img');ni.id='empMAvImg_'+id;ni.src=res.url;ni.style.cssText='width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(255,255,255,.12)';phEl.parentNode.replaceChild(ni,phEl);}
@@ -1867,12 +1875,13 @@ let _config={
   smtpUser:'monitoramento@grupoimpettus.com.br',
   smtpPass:'Zd6n3r&j',
   relayUrl:'',
-  relayToken:''
+  relayToken:'',
+  erpSyncKey:''
 };
 try{const _cv=localStorage.getItem('config_v1');if(_cv)_config={..._config,...JSON.parse(_cv)};}catch(ex){}
 function persistConfig(){try{localStorage.setItem('config_v1',JSON.stringify(_config));}catch(ex){}}
 function saveConfig(){
-  ['emailFolha','emailAlertas','smtpHost','smtpPort','smtpUser','smtpPass','relayUrl','relayToken'].forEach(k=>{
+  ['emailFolha','emailAlertas','smtpHost','smtpPort','smtpUser','smtpPass','relayUrl','relayToken','erpSyncKey'].forEach(k=>{
     const el=document.getElementById('cfg_'+k);if(el)_config[k]=el.value.trim();
   });
   persistConfig();
@@ -1880,7 +1889,7 @@ function saveConfig(){
   if(msg){msg.style.display='inline';setTimeout(()=>{msg.style.display='none';},2500);}
 }
 function renderConfigTab(){
-  ['emailFolha','emailAlertas','smtpHost','smtpPort','smtpUser','smtpPass','relayUrl','relayToken'].forEach(k=>{
+  ['emailFolha','emailAlertas','smtpHost','smtpPort','smtpUser','smtpPass','relayUrl','relayToken','erpSyncKey'].forEach(k=>{
     const el=document.getElementById('cfg_'+k);if(el)el.value=_config[k]||'';
   });
 }
@@ -1988,7 +1997,79 @@ function updateSalPeriod(){
 }
 
 // Salva edições por ID + lista de IDs removidos via UI
+// ── SYNC DASHBOARD → ERP ──
+const ERP_DIR_URL='https://erp.grupoimpettus.com.br/api/portal-colaborador/diretorio';
+let _erpSyncTimer=null,_erpSyncBusy=false;
+function erpSyncSoon(){
+  try{if(!_config.erpSyncKey)return;}catch(e){return;}
+  clearTimeout(_erpSyncTimer);_erpSyncTimer=setTimeout(()=>erpSyncNow(),2500);
+}
+function _erpNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();}
+function _erpGestores(){
+  try{if(!_ORm&&typeof _initOrg==='function')_initOrg();}catch(e){}
+  const idx={};
+  (function walk(n,parent){
+    if(!n)return;
+    if(n.n)idx[_erpNorm(n.n)]=parent&&parent.n?parent.n:'';
+    (n.ch||[]).forEach(c=>walk(c,n));
+  })(_ORm,null);
+  return idx;
+}
+function _erpGestorDe(idx,nome){
+  const nn=_erpNorm(nome);
+  if(nn in idx)return idx[nn];
+  const tok=s=>s.split(' ').filter(w=>w.length>2&&!['dos','das'].includes(w));
+  const t=tok(nn);const hits=[];
+  Object.keys(idx).forEach(k=>{
+    const kt=tok(k);const [a,b]=t.length<=kt.length?[t,kt]:[kt,t];
+    if(a.length>=2&&a[0]===b[0]&&a.every(w=>b.includes(w)))hits.push(k);
+  });
+  return hits.length===1?idx[hits[0]]:'';
+}
+async function _erpPhotoB64(url){
+  const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
+  const bmp=await createImageBitmap(await r.blob());
+  const s=Math.min(1,400/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',0.85);
+}
+async function erpSyncNow(force){
+  const key=_config.erpSyncKey;
+  if(!key){showToast('Informe a chave do ERP em Configurações.',4000);return;}
+  if(_erpSyncBusy)return;
+  _erpSyncBusy=true;
+  try{
+    const gest=_erpGestores();
+    let sent={};try{sent=JSON.parse(localStorage.getItem('erp_sync_photos')||'{}');}catch(e){}
+    const newSent=Object.assign({},sent),items=[];let semEmail=0;
+    for(const e of data){
+      const db=_empDB[e.id]||{};
+      const email=(db.emailCorp||'').trim().toLowerCase();
+      if(!email){semEmail++;continue;}
+      const bd=String(db.dataNasc||'').match(/^(\d{1,2})\/(\d{1,2})/);
+      const it={email,nome:e.n,cargo:e.c||'',gestor:_erpGestorDe(gest,e.n),departamento:e.a||'',aniversario:bd?bd[1].padStart(2,'0')+'/'+bd[2].padStart(2,'0'):'',ativo:true};
+      const ph=getEmpPhoto(e.id);
+      if(ph&&(force||sent[e.id]!==ph)){
+        try{it.fotoBase64=await _erpPhotoB64(ph);newSent[e.id]=ph;}catch(err){console.warn('ERP sync: foto de '+e.n,err);}
+      }
+      items.push(it);
+    }
+    _removedIds.forEach(id=>{
+      const em=((_empDB[id]||{}).emailCorp||'').trim().toLowerCase();
+      if(em&&!items.some(i=>i.email===em))items.push({email:em,ativo:false});
+    });
+    const r=await fetch(ERP_DIR_URL,{method:'PUT',headers:{'Content-Type':'application/json','X-GGC-SYNC-Key':key},body:JSON.stringify(items)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    try{localStorage.setItem('erp_sync_photos',JSON.stringify(newSent));}catch(e){}
+    showToast('ERP sincronizado ✓ ('+items.length+' pessoas'+(semEmail?'; '+semEmail+' sem e-mail corporativo ficaram de fora':'')+')',5000);
+  }catch(err){
+    console.error('ERP sync:',err);
+    showToast('Falha ao sincronizar com o ERP: '+((err&&err.message)||err),6000);
+  }finally{_erpSyncBusy=false;}
+}
 function persist(){
+  erpSyncSoon();
   try{
     const edits={};
     data.forEach(e=>{edits[e.id]={v:e.v,o:e.o,s:e.s,sp:JSON.parse(JSON.stringify(e.sp)),c:e.c,dtC:e.dtC};});
@@ -3952,7 +4033,7 @@ try{_orgC=JSON.parse(localStorage.getItem('orgc')||'{}');}catch(e){}
 try{_orgE=JSON.parse(localStorage.getItem('orge')||'{}');}catch(e){}
 const _svC=()=>{try{localStorage.setItem('orgc',JSON.stringify(_orgC));}catch(e){}};
 const _svE=()=>{try{localStorage.setItem('orge',JSON.stringify(_orgE));}catch(e){}};
-const _svT=()=>{try{localStorage.setItem('orgtree',JSON.stringify(_ORm));localStorage.setItem('orgtree_ver',_OR_VER);}catch(e){}};
+const _svT=()=>{try{localStorage.setItem('orgtree',JSON.stringify(_ORm));localStorage.setItem('orgtree_ver',_OR_VER);}catch(e){}erpSyncSoon();};
 function _initOrg(){
   try{
     const ver=localStorage.getItem('orgtree_ver');
@@ -4359,6 +4440,26 @@ _loadAusCfg();
     var sync=document.getElementById('aus-sync-status');
     if(sync) sync.textContent='Conectando…';
     try{
+      if(_config.erpSyncKey){
+        var ERP_AUS='https://erp.grupoimpettus.com.br/api/portal-colaborador/ausencias';
+        var loadErp=function(){
+          fetch(ERP_AUS,{headers:{'X-GGC-SYNC-Key':_config.erpSyncKey}}).then(function(r){
+            if(!r.ok) throw new Error('HTTP '+r.status);
+            return r.json();
+          }).then(function(arr){
+            _allAbs=(Array.isArray(arr)?arr:(arr.ausencias||[])).map(function(d){return norm(d);});
+            _allAbs.sort(function(a,b){return (b.enviado||'').localeCompare(a.enviado||'');});
+            if(sync) sync.textContent=_allAbs.length+' registro'+((_allAbs.length!==1)?'s':'')+' • ERP';
+            filterAusencias();
+          }).catch(function(err){
+            console.error('Ausências (ERP):',err);
+            if(sync) sync.textContent='Erro ao carregar do ERP';
+            document.getElementById('aus-content').innerHTML='<div class="aus-empty">Erro ao carregar ausências do ERP.<\/div>';
+          });
+        };
+        loadErp();setInterval(loadErp,60000);
+        return;
+      }
       var FB_CFG={apiKey:"AIzaSyDgEivknO4yo9NTPQ0dP5WAX7t2J2V02J4",authDomain:"portal-ggc.firebaseapp.com",projectId:"portal-ggc",storageBucket:"portal-ggc.firebasestorage.app",messagingSenderId:"1096946131047",appId:"1:1096946131047:web:e652de469160835f9274c2"};
       if(!firebase.apps.length) firebase.initializeApp(FB_CFG);
       var db=firebase.firestore();
